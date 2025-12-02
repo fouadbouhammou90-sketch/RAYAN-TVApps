@@ -1,0 +1,75 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ */
+
+* {
+    -webkit-tap-highlight-color: rgba(0,0,0,0); /* لإلغاء تأثير الضغط على الأندرويد */
+}
+
+body {
+    -webkit-touch-callout: none;         /* لإلغاء القائمة المنبثقة للضغط الطويل على iOS */
+    -webkit-text-size-adjust: none;      /* لمنع تغيير حجم الخط عند تدوير الجهاز */
+    font-family: system-ui, -apple-system, -webkit-body, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    font-size: 12px;
+    height: 100vh;                       /* استخدام ارتفاع شاشة العرض بالكامل */
+    margin: 0px;
+    padding: 0px;
+    /* لتنسيق مركز الصفحة */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    background-color: #2c3e50;
+    color: white;
+}
+
+h1 {
+    font-size: 24px;
+    font-weight: normal;
+    margin: 0px;
+    overflow: visible;
+    padding: 0px;
+    text-align: center;
+}
+
+.app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 50px;
+}
+
+.event {
+    border-radius: 4px;
+    -webkit-border-radius: 4px;
+    color: #FFFFFF;
+    font-size: 16px;
+    margin: 0px 30px;
+    padding: 2px 0px;
+}
+
+.listening {
+    background-color: #3498db;
+    display: block;
+}
+
+.received {
+    background-color: #27ae60;
+    display: none;        /* سيتم إظهاره عبر JS عند جاهزية الجهاز */
+}

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#BE4A4A">
+  <title>تسجيل الدخول - RAYAN TV PRO</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ----------------------------------------------------- */
+    /* --- إعدادات الألوان والخطوط الأساسية --- */
+    /* ----------------------------------------------------- */
+    :root {
+        --bg-color: #f0f2f5;
+        --text-color: #1a1a1a;
+        --card-bg: #fff;
+        --card-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        --border-color: #BE4A4A;
+        --header-color: #BE4A4A;
+        --button-primary: #e74c3c; 
+        --button-hover: #c0392b;
+        --input-border: #ddd;
+    }
+
+    body.dark-mode {
+        --bg-color: #121212; 
+        --text-color: #ecf0f1;
+        --card-bg: #1e1e1e; 
+        --card-shadow: 0 8px 25px rgba(0,0,0,0.5); 
+        --border-color: #e74c3c; 
+        --header-color: #e74c3c;
+        --input-border: #444;
+    }
+    
+    html, body {
+      /* **التغيير هنا: استخدام خط Tajawal** */
+      font-family: "Tajawal", "Arial", sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      transition: background 0.4s, color 0.4s;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+    
+    /* ----------------------------------------------------- */
+    /* --- تنسيق صفحة تسجيل الدخول المُحسَّن --- */
+    /* ----------------------------------------------------- */
+    
+    .login-container {
+        background-color: var(--card-bg);
+        padding: 35px 30px;
+        border-radius: 15px; 
+        box-shadow: var(--card-shadow);
+        width: 90%;
+        max-width: 400px;
+        box-sizing: border-box;
+        border: 2px solid var(--border-color);
+        animation: fadeIn 0.8s ease-out; 
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .logo-header {
+        margin-bottom: 30px;
+    }
+    
+    .logo-header img {
+        width: 70px; 
+        height: auto;
+        border-radius: 15px; 
+        margin-bottom: 15px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+    
+    .logo-header h2 {
+        font-weight: 900; /* تجعل الخط أثقل لتمييز العنوان */
+    }
+
+    .welcome-text {
+        color: var(--header-color);
+        font-size: 20px;
+        font-weight: 700;
+        margin-top: -10px;
+        margin-bottom: 20px;
+    }
+    
+    .input-group {
+        margin-bottom: 20px;
+        text-align: right;
+        position: relative;
+    }
+
+    .input-group i {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #999;
+        font-size: 16px;
+        transition: color 0.3s;
+    }
+    
+    .input-group label {
+        display: none; 
+    }
+    
+    .input-group input {
+        width: 100%;
+        padding: 15px 45px 15px 15px; 
+        border: 1px solid var(--input-border);
+        border-radius: 8px;
+        box-sizing: border-box;
+        font-size: 16px;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        text-align: right; 
+        transition: border-color 0.3s, background-color 0.3s, box-shadow 0.3s;
+        font-weight: 400;
+    }
+    
+    .input-group input:focus {
+        border-color: var(--button-primary);
+        box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.3); 
+        outline: none;
+    }
+
+    .input-group input:focus + i {
+        color: var(--button-primary);
+    }
+    
+    .login-button {
+        width: 100%;
+        padding: 14px;
+        margin-top: 25px;
+        background-color: var(--button-primary);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-size: 18px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 0.3s, transform 0.2s, opacity 0.2s;
+        box-shadow: 0 6px 15px rgba(231, 76, 60, 0.4);
+    }
+
+    .login-button:hover {
+        background-color: var(--button-hover);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(231, 76, 60, 0.6);
+    }
+
+    .login-button:active {
+        transform: translateY(0);
+        opacity: 0.9;
+    }
+    
+    .mode-toggle {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      color: var(--text-color);
+      font-size: 24px;
+      transition: color 0.3s;
+    }
+    
+    #message {
+        margin-top: 15px;
+        font-size: 14px;
+        color: var(--button-primary);
+        font-weight: 600;
+        text-align: center;
+        min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+    
+    <button class="mode-toggle" id="mode-toggle" onclick="toggleDarkMode()">
+        <i id="mode-icon" class="fas fa-sun"></i>
+    </button>
+
+    <div class="login-container">
+        <div class="logo-header">
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjxlegowTV89qwUU7M4lVGBNINmWC_NZNRPnOXiO5-NC4uwRGL-iRM-83pH3w38eSASAbtgllAJ6sRp9dc860OCI0eElbhp2poE1tBafj00AloDlXUxDWOHdC96naxNnoowvcyiVUxhxsaIzGgl_gFlnZRxX6Af3bSXCDqwVtkzgN4c/s320/S5.png" alt="RAYAN TV PRO Logo">
+            <h2>RAYAN TV PRO</h2>
+        </div>
+        
+        <p class="welcome-text">أهلاً بك! يرجى إدخال بيانات الاشتراك للمتابعة.</p>
+
+        <form id="loginForm">
+            <div class="input-group">
+                <label for="username">اسم المستخدم</label>
+                <input type="text" id="username" name="username" required placeholder="اسم المستخدم (Username)">
+                <i class="fas fa-user"></i>
+            </div>
+            
+            <div class="input-group">
+                <label for="password">كلمة المرور</label>
+                <input type="password" id="password" name="password" required placeholder="كلمة المرور (Password)">
+                <i class="fas fa-lock"></i>
+            </div>
+            
+            <button type="submit" class="login-button" id="loginButton">
+                <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+            </button>
+        </form>
+        
+        <div id="message"></div>
+    </div>
+
+    <script>
+        const body = document.body;
+        const modeIcon = document.getElementById('mode-icon');
+        const loginForm = document.getElementById('loginForm');
+        const messageDiv = document.getElementById('message');
+        const loginButton = document.getElementById('loginButton');
+        
+        // **القائمة الثابتة للحسابات المسموح بها**
+        const VALID_ACCOUNTS = [
+            { username: '11071990', password: '11071990' },
+            { username: 'rayanclient', password: '123456' },
+            { username: 'testuser', password: 'testpass' },
+        ];
+
+        function applySavedMode() {
+            const savedMode = localStorage.getItem('rayan_mode');
+            if (savedMode === 'dark') {
+                body.classList.add('dark-mode');
+                modeIcon.classList.remove('fa-sun');
+                modeIcon.classList.add('fa-moon'); 
+            } else {
+                 modeIcon.classList.remove('fa-moon');
+                 modeIcon.classList.add('fa-sun');
+            }
+        }
+
+        function toggleDarkMode() {
+            body.classList.toggle('dark-mode');
+            const isDarkMode = body.classList.contains('dark-mode');
+            
+            if (isDarkMode) {
+                modeIcon.classList.remove('fa-sun');
+                modeIcon.classList.add('fa-moon');
+                localStorage.setItem('rayan_mode', 'dark');
+            } else {
+                modeIcon.classList.remove('fa-moon');
+                modeIcon.classList.add('fa-sun');
+                localStorage.setItem('rayan_mode', 'light');
+            }
+        }
+        
+        function handleLogin(event) {
+            event.preventDefault(); 
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            messageDiv.textContent = 'جاري التحقق...';
+            messageDiv.style.color = '#3498db'; 
+            loginButton.disabled = true; 
+
+            setTimeout(() => {
+                
+                const isValid = VALID_ACCOUNTS.some(account => 
+                    account.username === username && account.password === password
+                );
+                
+                if (isValid) { 
+                    messageDiv.textContent = '✅ تم تسجيل الدخول بنجاح! جاري التوجيه...';
+                    messageDiv.style.color = '#27ae60'; 
+                    
+                    localStorage.setItem('rayan_user', username);
+                    localStorage.setItem('rayan_pass', password);
+                    
+                    setTimeout(() => {
+                        window.location.href = 'index.html'; 
+                    }, 1500);
+                    
+                } else {
+                    messageDiv.textContent = '❌ اسم المستخدم أو كلمة المرور غير صحيحة.';
+                    messageDiv.style.color = 'var(--button-primary)'; 
+                    loginButton.disabled = false; 
+                }
+            }, 1000); 
+        }
+
+        loginForm.addEventListener('submit', handleLogin);
+        
+        // التحقق عند التحميل: إذا كان مسجل مسبقًا، وجهه مباشرة
+        window.onload = function() {
+            applySavedMode();
+            if (localStorage.getItem('rayan_user') && localStorage.getItem('rayan_pass')) {
+                 messageDiv.textContent = 'مرحباً بعودتك! جاري الدخول...';
+                 messageDiv.style.color = '#27ae60'; 
+                 setTimeout(() => {
+                    window.location.href = 'index.html';
+                 }, 500);
+            }
+        };
+    </script>
+</body>
+</html>
